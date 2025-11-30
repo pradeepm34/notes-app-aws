@@ -1,4 +1,4 @@
-AWSTemplateFormatVersion: '2010-09-09'
+AWSTemplateFormatVersion: "2010-09-09"
 Transform: AWS::Serverless-2016-10-31
 Description: Notes App API (API GW → Lambda → DynamoDB)
 
@@ -8,6 +8,9 @@ Globals:
     Runtime: nodejs18.x
     Handler: index.handler
     MemorySize: 128
+    Environment:
+      Variables:
+        DYNAMODB_ENDPOINT: http://host.docker.internal:4566
 
 Parameters:
   TableName:
@@ -15,12 +18,11 @@ Parameters:
     Default: NotesTable
 
 Resources:
-
   NotesTable:
     Type: AWS::DynamoDB::Table
     Properties:
-      TableName: 
-          Ref: TableName
+      TableName:
+        Ref: TableName
       AttributeDefinitions:
         - AttributeName: noteId
           AttributeType: S
@@ -37,11 +39,11 @@ Resources:
       CodeUri: src/
       Environment:
         Variables:
-          TABLE_NAME: 
-              Ref: TableName
+          TABLE_NAME:
+            Ref: TableName
       Policies:
         - DynamoDBReadPolicy:
-            TableName: 
+            TableName:
               Ref: TableName
       Events:
         ApiEvent:
@@ -58,11 +60,11 @@ Resources:
       CodeUri: src/
       Environment:
         Variables:
-          TABLE_NAME: 
-              Ref: TableName
+          TABLE_NAME:
+            Ref: TableName
       Policies:
         - DynamoDBCrudPolicy:
-            TableName: 
+            TableName:
               Ref: TableName
       Events:
         ApiEvent:
@@ -79,12 +81,12 @@ Resources:
       CodeUri: src/
       Environment:
         Variables:
-          TABLE_NAME: 
-                Ref: TableName
+          TABLE_NAME:
+            Ref: TableName
       Policies:
         - DynamoDBCrudPolicy:
-            TableName: 
-                Ref: TableName
+            TableName:
+              Ref: TableName
       Events:
         ApiEvent:
           Type: Api

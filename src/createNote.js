@@ -2,7 +2,11 @@ const { DynamoDBClient, PutItemCommand } = require("@aws-sdk/client-dynamodb");
 // const client = new DynamoDBClient({});
 const client = new DynamoDBClient({
   region: "us-east-1",
-  endpoint: "http://localhost:4566",
+  endpoint: process.env.DYNAMODB_ENDPOINT,
+  credentials: {
+    accessKeyId: "test",
+    secretAccessKey: "test",
+  },
 });
 
 exports.handler = async (event) => {
